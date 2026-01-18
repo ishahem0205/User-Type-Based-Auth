@@ -1,0 +1,31 @@
+    <nav class="navbar">
+        <a href="#" class="logo">MY<span>APP</span></a>
+
+
+        
+        <ul class="nav-links">
+            <li><a href="{% url 'home' %}">Home</a></li>
+        {% if user.user_types == "Student"%}
+            <li><a href="{% url 'student' %}">Student List</a></li>
+            <li><a href="{% url 'course' %}">Course LIst</a></li>
+        {% elif user.user_types == "Teacher" %}
+            <li><a href="{% url 'teacher' %}">Teacher LIst</a></li>
+            <li><a href="{% url 'salary' %}">Teacher Salary</a></li>
+            {% endif %}
+        </ul>
+
+
+
+
+
+        <div class="nav-btns">
+            <a href="{% url 'login' %}" class="btn-login">Log Out</a>
+            <a href="#" class="btn-signup">Get Started</a>
+        </div>
+
+        <div class="menu-toggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>

@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stylish Table</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+      max-width: 900px;
+      width: 100%;
+    }
+
+    .table-header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 30px;
+      color: white;
+    }
+
+    .table-header h2 {
+      font-size: 28px;
+      font-weight: 600;
+    }
+
+    .table-header p {
+      margin-top: 8px;
+      opacity: 0.9;
+      font-size: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead {
+      background: #f8f9fa;
+    }
+
+    th {
+      padding: 18px;
+      text-align: left;
+      font-weight: 600;
+      color: #495057;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border-bottom: 2px solid #dee2e6;
+    }
+
+    td {
+      padding: 18px;
+      color: #495057;
+      font-size: 15px;
+      border-bottom: 1px solid #e9ecef;
+    }
+
+    tbody tr {
+      transition: all 0.3s ease;
+    }
+
+    tbody tr:hover {
+      background: #f8f9fa;
+      transform: scale(1.01);
+    }
+
+    .status {
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 500;
+      display: inline-block;
+    }
+
+    .status.active {
+      background: #d4edda;
+      color: #155724;
+    }
+
+    .status.pending {
+      background: #fff3cd;
+      color: #856404;
+    }
+
+    .status.inactive {
+      background: #f8d7da;
+      color: #721c24;
+    }
+
+    @media (max-width: 768px) {
+      th, td {
+        padding: 12px;
+        font-size: 13px;
+      }
+      
+      .table-header h2 {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="table-header">
+      <h2>User Dashboard</h2>
+      <p>Overview of all registered users</p>
+    </div>
+    
+    <table>
+      <h3>CSE Student</h3>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Department</th>
+          <th>Date</th>
+          {% comment %} <th>Status</th> {% endcomment %}
+        </tr>
+      </thead>
+      <tbody>
+
+        {% for i in cse_data %}
+        <tr>
+          <td>{{forloop.counter}}</td>
+          <td>{{i.name}}</td>
+          <td>{{i.dept_type}}</td>
+          <td>{{i.date}}</td>
+          {% comment %} <td><span class="status active">Active</span></td> {% endcomment %}
+        </tr>
+        {% endfor %}
+    </tbody>
+    </table>
+
+     <table>
+      <h3>EEE Student</h3>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Department</th>
+          <th>Date</th>
+          {% comment %} <th>Status</th> {% endcomment %}
+        </tr>
+      </thead>
+      <tbody>
+
+        {% for i in eee_data %}
+        <tr>
+          <td>{{forloop.counter}}</td>
+          <td>{{i.name}}</td>
+          <td>{{i.dept_type}}</td>
+          <td>{{i.date}}</td>
+          {% comment %} <td><span class="status active">Active</span></td> {% endcomment %}
+        </tr>
+        {% endfor %}
+    </tbody>
+    </table>
+
+     <table>
+      <h3>CIVIL Student</h3>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Department</th>
+          <th>Date</th>
+          {% comment %} <th>Status</th> {% endcomment %}
+        </tr>
+      </thead>
+      <tbody>
+
+        {% for i in civil_data %}
+        <tr>
+          <td>{{forloop.counter}}</td>
+          <td>{{i.name}}</td>
+          <td>{{i.dept_type}}</td>
+          <td>{{i.date}}</td>
+          {% comment %} <td><span class="status active">Active</span></td> {% endcomment %}
+        </tr>
+        {% endfor %}
+    </tbody>
+    </table>
+
+     <table>
+      <h3>SWE Student</h3>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Department</th>
+          <th>Date</th>
+          {% comment %} <th>Status</th> {% endcomment %}
+        </tr>
+      </thead>
+      <tbody>
+
+        {% for i in swe_data %}
+        <tr>
+          <td>{{forloop.counter}}</td>
+          <td>{{i.name}}</td>
+          <td>{{i.dept_type}}</td>
+          <td>{{i.date}}</td>
+          {% comment %} <td><span class="status active">Active</span></td> {% endcomment %}
+        </tr>
+        {% endfor %}
+    </tbody>
+    </table>
+
+
+    <table>
+      <h3>All Student</h3>
+      <form action="" method="GET">
+
+  <label for="dept_type">Department</label>
+  <select id="dept_type" name="dept_type">
+    <option value="CSE"{% if selected == 'CSE' %}selected{% endif %}>CSE</option>  {% comment %}  ekhane equal er duipashe space lagbe {% endcomment %}
+    <option value="EEE"{% if selected == 'EEE' %}selected{% endif %}>EEE</option>
+    <option value="CIVIL"{% if selected == 'CIVIL' %}selected{% endif %}>CIVIL</option>
+    <option value="SWE"{% if selected == 'SWE' %}selected{% endif %}>SWE</option>
+  </select>
+  
+  <input type="submit" value="Submit">
+</form>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Department</th>
+          <th>Date</th>
+          {% comment %} <th>Status</th> {% endcomment %}
+        </tr>
+      </thead>
+      <tbody>
+
+        {% for i in filter %}
+        <tr>
+          <td>{{forloop.counter}}</td>
+          <td>{{i.name}}</td>
+          <td>{{i.dept_type}}</td>
+          <td>{{i.date}}</td>
+          {% comment %} <td><span class="status active">Active</span></td> {% endcomment %}
+        </tr>
+        {% endfor %}
+    </tbody>
+    </table>
+  </div>
+</body>
+</html>

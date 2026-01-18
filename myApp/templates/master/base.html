@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Navbar</title>
+    <style>
+        /* CSS STYLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            /* Using a background color so you can see the glass effect */
+            background-color: #f4f7f6;
+            min-height: 200vh; /* Just for scrolling space */
+        }
+
+        /* NAVBAR CONTAINER */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 8%;
+            /* Glassmorphism Effect */
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        /* LOGO */
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: #302b63;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #6e8efb;
+        }
+
+        /* NAVIGATION LINKS */
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #444;
+            font-size: 15px;
+            font-weight: 600;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        /* Hover underline animation */
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: #6e8efb;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #6e8efb;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* LOGIN/SIGNUP BUTTONS IN NAV */
+        .nav-btns {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .btn-login {
+            text-decoration: none;
+            color: #444;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .btn-signup {
+            text-decoration: none;
+            padding: 10px 22px;
+            background: linear-gradient(to right, #6e8efb, #a777e3);
+            color: white;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-signup:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(110, 142, 251, 0.3);
+        }
+
+        /* MOBILE MENU ICON (Hidden by default) */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: #333;
+            border-radius: 2px;
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; /* In a real app, you'd add a JS toggle here */
+            }
+            .navbar {
+                padding: 15px 5%;
+            }
+            .menu-toggle {
+                display: flex;
+            }
+        }
+    </style>
+</head>
+<body>
+
+{% include "master/nav.html" %}
+
+{% block body %}
+
+{% endblock body %}
+</body>
+</html>
